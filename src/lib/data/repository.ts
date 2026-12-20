@@ -1,6 +1,9 @@
 import "server-only";
 import { cacheLife, cacheTag, revalidatePath, revalidateTag } from "next/cache";
-import { getAdminFirestore, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
+import {
+  getAdminFirestoreAsync,
+  isFirebaseAdminConfigured,
+} from "@/lib/firebase/admin";
 import { readSeedJson } from "@/lib/data/seed-loader";
 import type {
   Customer,
@@ -81,7 +84,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   cacheTag(CACHE_TAGS.settings);
 
   const seed = readSeedJson<SiteSettings>("settings.json");
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync().catch(() => null);
   if (!db) return seed;
 
   try {
@@ -102,7 +105,7 @@ export async function getPublishedVehicles(): Promise<Vehicle[]> {
   cacheTag(CACHE_TAGS.vehicles);
 
   const seed = readSeedJson<Vehicle[]>("vehicles.json");
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync().catch(() => null);
   if (!db) {
     return seed
       .filter((v) => v.published)
@@ -142,7 +145,7 @@ export async function getPublishedTours(): Promise<Tour[]> {
   cacheTag(CACHE_TAGS.tours);
 
   const seed = readSeedJson<Tour[]>("tours.json");
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync().catch(() => null);
   if (!db) {
     return seed
       .filter((t) => t.published)
@@ -180,7 +183,7 @@ export async function getPublishedServices(): Promise<Service[]> {
   cacheTag(CACHE_TAGS.services);
 
   const seed = readSeedJson<Service[]>("services.json");
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync().catch(() => null);
   if (!db) {
     return seed
       .filter((s) => s.published)
@@ -220,7 +223,7 @@ export async function getPublishedTestimonials(): Promise<Testimonial[]> {
   cacheTag(CACHE_TAGS.testimonials);
 
   const seed = readSeedJson<Testimonial[]>("testimonials.json");
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync().catch(() => null);
   if (!db) {
     return seed
       .filter((t) => t.published)
@@ -253,7 +256,7 @@ export async function getPublishedGallery(): Promise<GalleryItem[]> {
   cacheTag(CACHE_TAGS.gallery);
 
   const seed = readSeedJson<GalleryItem[]>("gallery.json");
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync().catch(() => null);
   if (!db) {
     return seed
       .filter((g) => g.published)
@@ -289,7 +292,7 @@ async function readCollectionLive<T extends { sortOrder?: number; createdAt?: st
   seedFile: string,
   sortBy: "sortOrder" | "createdAtDesc" = "sortOrder"
 ): Promise<{ items: T[]; usingSeedFallback: boolean }> {
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync();
   if (!db) {
     const seed = readSeedJson<T[]>(seedFile);
     return { items: seed, usingSeedFallback: true };
@@ -315,7 +318,7 @@ export async function getAdminSettings(): Promise<{
   usingSeedFallback: boolean;
 }> {
   const seed = readSeedJson<SiteSettings>("settings.json");
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync();
   if (!db) return { settings: seed, usingSeedFallback: true };
   const snap = await withTimeout(
     db.collection("settings").doc("site").get(),
@@ -337,7 +340,7 @@ export async function getAdminDashboardStats(): Promise<{
   draftFleetCount: number;
   publishedToursCount: number;
 }> {
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync();
   if (!db) {
     const enquiries = readSeedJson<Enquiry[]>("enquiries.json");
     const vehicles = readSeedJson<Vehicle[]>("vehicles.json");
@@ -396,7 +399,7 @@ export async function getAdminDashboardStats(): Promise<{
 }
 
 export async function getAdminRecentEnquiries(limitCount = 8): Promise<Enquiry[]> {
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync();
   if (!db) {
     return readSeedJson<Enquiry[]>("enquiries.json").slice(0, limitCount);
   }
@@ -442,7 +445,7 @@ export async function getAdminEnquiries(limitCount = 200): Promise<{
   items: Enquiry[];
   usingSeedFallback: boolean;
 }> {
-  const db = getAdminFirestore();
+  const db = await getAdminFirestoreAsync();
   if (!db) {
     return {
       items: readSeedJson<Enquiry[]>("enquiries.json"),

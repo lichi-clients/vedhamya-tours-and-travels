@@ -2,8 +2,36 @@ import "server-only";
 import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { getAdminAuth } from "@/lib/firebase/admin";
+import {
+  FirebaseAdminError,
+  requireAdminAuthAsync,
+} from "@/lib/firebase/admin";
+
+export type AdminAuthErrorCode =
+  | "ENV_MISSING"
+  | "FIREBASE_ADMIN_INIT_FAILED"
+  | "TOKEN_INVALID"
+  | "NOT_ALLOWED";
+
+export class AdminAuthError extends Error {
+  readonly code: AdminAuthErrorCode;
+  readonly missingEnvVars?: string[];
+  readonly moduleName?: string;
+
+  constructor(
+    code: AdminAuthErrorCode,
+    message: string,
+    options?: { missingEnvVars?: string[]; moduleName?: string }
+  ) {
+    super(message);
+    this.name = "AdminAuthError";
+    this.code = code;
+    this.missingEnvVars = options?.missingEnvVars;
+    this.moduleName = options?.moduleName;
+  }
+}
 
 export const ADMIN_SESSION_COOKIE = "__vedhamya_admin";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 5; // 5 days
@@ -78,14 +106,44 @@ export async function createAdminSessionFromIdToken(idToken: string): Promise<{
   sessionToken: string;
   session: AdminSession;
 }> {
-  const adminAuth = getAdminAuth();
-  if (!adminAuth) {
-    throw new Error("Firebase Admin SDK is not configured");
+  let adminAuth;
+  try {
+    adminAuth = await requireAdminAuthAsync();
+  } catch (error) {
+    if (error instanceof FirebaseAdminError) {
+      throw new AdminAuthError(error.code, error.message, {
+        missingEnvVars: error.missingEnvVars,
+        moduleName: error.moduleName,
+      });
+    }
+    throw new AdminAuthError(
+      "FIREBASE_ADMIN_INIT_FAILED",
+      "Failed to initialize authentication service."
+    );
   }
-  const decoded = await adminAuth.verifyIdToken(idToken, true);
+
+  let decoded;
+  try {
+    decoded = await adminAuth.verifyIdToken(idToken, true);
+  } catch {
+    throw new AdminAuthError("TOKEN_INVALID", "Invalid or expired sign-in token.");
+  }
+
+  if (getAllowedAdminEmails().length === 0) {
+    throw new AdminAuthError(
+      "ENV_MISSING",
+      "Server admin allowlist is not configured.",
+      { missingEnvVars: ["ADMIN_EMAILS"] }
+    );
+  }
+
   if (!decoded.email || !isEmailAllowedAdmin(decoded.email)) {
-    throw new Error("Unauthorized: email is not in ADMIN_EMAILS allowlist");
+    throw new AdminAuthError(
+      "NOT_ALLOWED",
+      "This email is not authorised for admin access."
+    );
   }
+
   const session: AdminSession = {
     uid: decoded.uid,
     email: decoded.email.toLowerCase(),
@@ -111,6 +169,51 @@ export async function requireAdminSession(): Promise<AdminSession> {
     redirect("/admin/login");
   }
   return session;
+}
+
+export function toAdminErrorResponse(err: unknown): NextResponse {
+  if (err instanceof AdminAuthError || err instanceof FirebaseAdminError) {
+    if (err.code === "ENV_MISSING") {
+      console.error("[admin-api]", {
+        code: err.code,
+        missingEnvVars: err.missingEnvVars,
+      });
+      const message = "Server is not configured correctly.";
+      return NextResponse.json(
+        { ok: false, code: err.code, message, error: message },
+        { status: 500 }
+      );
+    }
+    if (err.code === "FIREBASE_ADMIN_INIT_FAILED") {
+      console.error("[admin-api]", {
+        code: err.code,
+        module: err.moduleName,
+      });
+      const message = "Authentication service failed to initialize.";
+      return NextResponse.json(
+        { ok: false, code: err.code, message, error: message },
+        { status: 500 }
+      );
+    }
+    if (err.code === "NOT_ALLOWED") {
+      return NextResponse.json(
+        { ok: false, code: err.code, message: err.message, error: err.message },
+        { status: 403 }
+      );
+    }
+    return NextResponse.json(
+      { ok: false, code: err.code, message: err.message, error: err.message },
+      { status: 401 }
+    );
+  }
+
+  const errorName = err instanceof Error ? err.name : "Error";
+  console.error("[admin-api]", { code: "INTERNAL_ERROR", errorName });
+  const message = "An unexpected server error occurred. Please try again.";
+  return NextResponse.json(
+    { ok: false, code: "INTERNAL_ERROR", message, error: message },
+    { status: 500 }
+  );
 }
 
 export { SESSION_MAX_AGE_SECONDS };

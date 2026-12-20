@@ -14,19 +14,77 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Wordmark } from "@/components/layout/wordmark";
 
+interface SessionApiErrorPayload {
+  ok?: boolean;
+  code?: string;
+  message?: string;
+  error?: string;
+}
+
+function mapFirebaseAuthError(err: unknown): string {
+  const code =
+    typeof err === "object" && err !== null && "code" in err
+      ? String((err as { code: unknown }).code)
+      : "";
+
+  switch (code) {
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+    case "auth/invalid-email":
+      return "Incorrect email or password. Please check and try again.";
+    case "auth/unauthorized-domain":
+      return "This domain is not authorised for sign-in. Please contact the developer.";
+    case "auth/too-many-requests":
+      return "Too many sign-in attempts. Please wait a few minutes and try again.";
+    case "auth/network-request-failed":
+      return "Network problem, try again.";
+    default:
+      if (err instanceof TypeError) {
+        return "Network problem, try again.";
+      }
+      return "Unable to sign in right now. Please try again.";
+  }
+}
+
+function mapSessionApiError(
+  status: number,
+  payload: SessionApiErrorPayload | null
+): string {
+  const code = payload?.code;
+  if (code === "NOT_ALLOWED" || status === 403) {
+    return "This email is not authorised";
+  }
+  if (
+    code === "ENV_MISSING" ||
+    code === "FIREBASE_ADMIN_INIT_FAILED" ||
+    status >= 500
+  ) {
+    return "Server is not configured correctly, please contact the developer";
+  }
+  if (code === "TOKEN_INVALID" || status === 401) {
+    return "Your sign-in session could not be verified. Please try again.";
+  }
+  return payload?.message || payload?.error || "Sign-in denied.";
+}
+
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [loading, setLoading] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
   const firebaseConfigured = isFirebaseClientConfigured();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setErrorMessage(null);
     const auth = getFirebaseClientAuth();
     if (!auth) {
-      toast.error("Firebase client environment variables are not configured yet.");
+      const msg = "Firebase client environment variables are not configured yet.";
+      setErrorMessage(msg);
+      toast.error(msg);
       return;
     }
 
@@ -35,15 +93,31 @@ export default function AdminLoginPage() {
       const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
       const idToken = await cred.user.getIdToken();
 
-      const res = await fetch("/api/admin/session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken }),
-      });
+      let res: Response;
+      try {
+        res = await fetch("/api/admin/session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ idToken }),
+        });
+      } catch {
+        const msg = "Network problem, try again.";
+        setErrorMessage(msg);
+        toast.error(msg);
+        return;
+      }
 
-      const json = await res.json();
+      let json: SessionApiErrorPayload | null = null;
+      try {
+        json = (await res.json()) as SessionApiErrorPayload;
+      } catch {
+        json = null;
+      }
+
       if (!res.ok) {
-        toast.error(json.error || "Sign-in denied.");
+        const msg = mapSessionApiError(res.status, json);
+        setErrorMessage(msg);
+        toast.error(msg);
         return;
       }
 
@@ -51,9 +125,9 @@ export default function AdminLoginPage() {
       router.push("/admin");
       router.refresh();
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Invalid email or password";
-      toast.error(message);
+      const msg = mapFirebaseAuthError(err);
+      setErrorMessage(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -103,6 +177,14 @@ export default function AdminLoginPage() {
           ) : null}
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {errorMessage ? (
+              <div
+                role="alert"
+                className="rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive"
+              >
+                {errorMessage}
+              </div>
+            ) : null}
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-email"

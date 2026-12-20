@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { FieldValue } from "firebase-admin/firestore";
 import { enquirySubmissionSchema } from "@/lib/validations";
-import { getAdminFirestore } from "@/lib/firebase/admin";
+import { getAdminFirestoreAsync } from "@/lib/firebase/admin";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { buildEnquiryWhatsAppMessage, buildWhatsAppHref } from "@/lib/utils";
 import { getSiteSettings } from "@/lib/data/repository";
@@ -61,8 +60,9 @@ export async function POST(req: NextRequest) {
     const referenceCode = generateReferenceCode();
     const nowIso = new Date().toISOString();
 
-    const db = getAdminFirestore();
+    const db = await getAdminFirestoreAsync().catch(() => null);
     if (db) {
+      const { FieldValue } = await import("firebase-admin/firestore");
       const customerId = `cust_${data.mobile}`;
       const customerRef = db.collection("customers").doc(customerId);
       const enquiryRef = db.collection("enquiries").doc();

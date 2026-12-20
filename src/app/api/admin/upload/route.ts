@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/auth/session";
+import { getAdminSession, toAdminErrorResponse } from "@/lib/auth/session";
 import {
   detectImageMimeFromMagicBytes,
   isAllowedUploadFolder,
@@ -11,18 +11,29 @@ import { checkRateLimit } from "@/lib/rate-limit";
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB server-side cap
 
 export async function GET() {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    const session = await getAdminSession();
+    if (!session) {
+      return NextResponse.json(
+        { ok: false, code: "TOKEN_INVALID", message: "Unauthorized", error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+    return NextResponse.json({ configured: isCloudinaryConfigured() });
+  } catch (err) {
+    return toAdminErrorResponse(err);
   }
-  return NextResponse.json({ configured: isCloudinaryConfigured() });
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  try {
+    const session = await getAdminSession();
+    if (!session) {
+      return NextResponse.json(
+        { ok: false, code: "TOKEN_INVALID", message: "Unauthorized", error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
 
   if (!isCloudinaryConfigured()) {
     return NextResponse.json(
@@ -114,6 +125,9 @@ export async function POST(req: NextRequest) {
       err instanceof Error && err.message.includes("not configured")
         ? err.message
         : "Unable to upload image right now. Please try again.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ ok: false, error: message, message }, { status: 500 });
+  }
+  } catch (err) {
+    return toAdminErrorResponse(err);
   }
 }

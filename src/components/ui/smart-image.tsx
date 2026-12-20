@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { optimizeCloudinaryUrl } from "@/lib/image-url";
 import { cn } from "@/lib/utils";
 import type { ImageFitMode } from "@/lib/types";
 
@@ -26,11 +27,13 @@ export function SmartImage({
   priority = false,
   className,
 }: SmartImageProps) {
+  const optimizedSrc = optimizeCloudinaryUrl(src);
+
   if (imageFit === "contain") {
     return (
       <>
         <Image
-          src={src}
+          src={optimizedSrc}
           alt=""
           aria-hidden="true"
           fill
@@ -38,7 +41,7 @@ export function SmartImage({
           className="object-cover scale-110 blur-xl brightness-75 saturate-110"
         />
         <Image
-          src={src}
+          src={optimizedSrc}
           alt={alt}
           fill
           priority={priority}
@@ -52,7 +55,7 @@ export function SmartImage({
 
   return (
     <Image
-      src={src}
+      src={optimizedSrc}
       alt={alt}
       fill
       priority={priority}

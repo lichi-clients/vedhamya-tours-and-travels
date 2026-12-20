@@ -88,6 +88,16 @@ export const adminEnquiryUpdateSchema = z.object({
   notes: z.string().trim().max(1000).optional(),
 });
 
+const imagePathOrUrlSchema = z
+  .string()
+  .trim()
+  .min(1, "Please upload or provide an image")
+  .max(500, "Image path or URL is too long")
+  .refine(
+    (val) => val.startsWith("/") || /^https:\/\/.+/i.test(val),
+    "Image must be a /media/... path or an https:// URL"
+  );
+
 const optionalImageMeta = {
   focalPoint: z.string().trim().max(40).optional(),
   imageFit: z.enum(["cover", "contain"]).optional(),
@@ -104,7 +114,8 @@ export const vehicleSchema = z.object({
   seatsLabel: z.string().trim().max(60).optional().default(""),
   acType: z.string().trim().min(2).max(60),
   luggageNote: z.string().trim().max(120).optional().default(""),
-  image: z.string().trim().min(1).max(300),
+  image: imagePathOrUrlSchema,
+  images: z.array(imagePathOrUrlSchema).max(10).optional(),
   ...optionalImageMeta,
   features: z.array(z.string().trim().min(1)).default([]),
   idealFor: z.array(z.string().trim().min(1)).default([]),
@@ -135,7 +146,7 @@ export const tourSchema = z.object({
   inclusions: z.array(z.string().trim().min(1)).default([]),
   exclusions: z.array(z.string().trim().min(1)).default([]),
   fareLabel: z.string().trim().min(2).max(60).default("Get a quote"),
-  image: z.string().trim().min(1).max(300),
+  image: imagePathOrUrlSchema,
   ...optionalImageMeta,
   featured: z.boolean().default(false),
   published: z.boolean().default(true),
@@ -150,7 +161,7 @@ export const serviceSchema = z.object({
   icon: z.string().trim().min(2).max(40).default("Car"),
   idealVehicles: z.array(z.string().trim().min(1)).default([]),
   highlights: z.array(z.string().trim().min(1)).default([]),
-  image: z.string().trim().min(1).max(300),
+  image: imagePathOrUrlSchema,
   ...optionalImageMeta,
   featured: z.boolean().default(false),
   published: z.boolean().default(true),
@@ -179,7 +190,7 @@ export const gallerySchema = z.object({
   title: z.string().trim().min(2).max(100),
   caption: z.string().trim().min(2).max(240),
   category: z.enum(["Fleet", "Pilgrimage", "Group Trips", "Coastal & Hills"]),
-  image: z.string().trim().min(1).max(300),
+  image: imagePathOrUrlSchema,
   ...optionalImageMeta,
   alt: z.string().trim().min(2).max(200),
   published: z.boolean().default(true),
@@ -201,7 +212,8 @@ export const settingsSchema = z.object({
   announcementBarText: z.string().trim().max(220),
   heroHeadline: z.string().trim().min(5).max(160),
   heroSubheadline: z.string().trim().min(5).max(320),
-  heroImage: z.string().trim().min(1).max(300),
+  heroImage: imagePathOrUrlSchema,
+  heroFocalPoint: z.string().trim().max(40).optional(),
   seoTitle: z.string().trim().min(5).max(140),
   seoDescription: z.string().trim().min(10).max(320),
   socialLinks: z

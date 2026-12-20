@@ -57,6 +57,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ServiceIcon } from "@/components/ui/service-icon";
 import { SmartImage } from "@/components/ui/smart-image";
+import { optimizeCloudinaryUrl } from "@/lib/image-url";
 import { buildTelHref, buildWhatsAppHref, cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -169,30 +170,49 @@ export default async function HomePage() {
 
       {/* 1. FULL-BLEED PHOTO HERO + GLASSMORPHISM QUICK-QUOTE FORM */}
       <section className="relative overflow-hidden bg-[#082223] text-white pt-8 pb-14 sm:pt-14 sm:pb-24">
-        {/* Desktop 16:9 wide real fleet backdrop */}
-        <div className="hidden md:block absolute inset-0">
-          <Image
-            src="/media/photos/innova-crysta-banner-wide.webp"
-            alt="Vedhamya Tours N Travels White and Grey Toyota Innova Crysta Fleet"
-            fill
-            priority
-            sizes="(min-width: 768px) 100vw, 1px"
-            style={{ objectPosition: "50% 55%" }}
-            className="object-cover"
-          />
-        </div>
-        {/* Mobile 4:5 portrait real fleet backdrop so both cars stay uncropped */}
-        <div className="md:hidden absolute inset-0">
-          <Image
-            src="/media/photos/innova-crysta-hero-mobile.webp"
-            alt="Vedhamya Tours N Travels Toyota Innova Crysta Fleet"
-            fill
-            priority
-            sizes="(max-width: 767px) 100vw, 1px"
-            style={{ objectPosition: "50% 52%" }}
-            className="object-cover"
-          />
-        </div>
+        {settings.heroImage &&
+        settings.heroImage !== "/media/photos/innova-crysta-fleet-hero.webp" ? (
+          <div className="absolute inset-0">
+            <Image
+              src={optimizeCloudinaryUrl(settings.heroImage)}
+              alt={`${settings.businessName} Hero Banner`}
+              fill
+              priority
+              sizes="100vw"
+              style={{
+                objectPosition: settings.heroFocalPoint || "50% 50%",
+              }}
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <>
+            {/* Desktop 16:9 wide real fleet backdrop */}
+            <div className="hidden md:block absolute inset-0">
+              <Image
+                src="/media/photos/innova-crysta-banner-wide.webp"
+                alt="Vedhamya Tours N Travels White and Grey Toyota Innova Crysta Fleet"
+                fill
+                priority
+                sizes="(min-width: 768px) 100vw, 1px"
+                style={{ objectPosition: settings.heroFocalPoint || "50% 55%" }}
+                className="object-cover"
+              />
+            </div>
+            {/* Mobile 4:5 portrait real fleet backdrop so both cars stay uncropped */}
+            <div className="md:hidden absolute inset-0">
+              <Image
+                src="/media/photos/innova-crysta-hero-mobile.webp"
+                alt="Vedhamya Tours N Travels Toyota Innova Crysta Fleet"
+                fill
+                priority
+                sizes="(max-width: 767px) 100vw, 1px"
+                style={{ objectPosition: settings.heroFocalPoint || "50% 52%" }}
+                className="object-cover"
+              />
+            </div>
+          </>
+        )}
 
         {/* Contrast gradient scrims for crisp WCAG AA readability */}
         <div

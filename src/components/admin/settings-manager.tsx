@@ -1,9 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { Loader2, Plus, Save, Star, Trash2 } from "lucide-react";
+import Image from "next/image";
+import { Edit3, Loader2, Plus, Save, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { adminFetch } from "@/lib/admin-fetch";
+import { optimizeCloudinaryUrl } from "@/lib/image-url";
+import {
+  ImageUploadField,
+  type UploadedImageInfo,
+} from "@/components/admin/image-upload-field";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,6 +73,12 @@ export function SettingsManager({
     sortOrder: 10,
   });
   const [addingGallery, setAddingGallery] = React.useState(false);
+  const [editingGallery, setEditingGallery] = React.useState<GalleryItem | null>(
+    null
+  );
+  const [savingGalleryEdit, setSavingGalleryEdit] = React.useState(false);
+  const [multiCategory, setMultiCategory] =
+    React.useState<GalleryCategory>("Group Trips");
 
   async function saveSiteSettings(e: React.FormEvent) {
     e.preventDefault();
@@ -171,6 +189,80 @@ export function SettingsManager({
     if (res.ok) {
       setGallery((prev) => prev.filter((g) => g.id !== id));
       toast.success("Gallery item deleted");
+    }
+  }
+
+  async function handleMultiGalleryUpload(items: UploadedImageInfo[]) {
+    const created: GalleryItem[] = [];
+    for (const item of items) {
+      const cleanTitle =
+        item.originalName
+          .replace(/[-_]+/g, " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase())
+          .slice(0, 80) || "Trip Photo";
+      const res = await adminFetch("/api/admin/collections/gallery", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: cleanTitle,
+          caption: `${cleanTitle} — Vedhamya Tours N Travels`,
+          category: multiCategory,
+          image: item.url,
+          focalPoint: "50% 50%",
+          imageFit: "cover",
+          alt: `${cleanTitle} photo`,
+          published: true,
+          sortOrder: 10,
+        }),
+      });
+      if (res.status === 401 || res.status === 403) return;
+      if (res.ok) {
+        const json = await res.json();
+        if (json.item) created.push(json.item);
+      }
+    }
+    if (created.length > 0) {
+      setGallery((prev) => [...prev, ...created]);
+      toast.success(
+        `Added ${created.length} gallery item${created.length > 1 ? "s" : ""}. You can edit titles & captions below.`
+      );
+    }
+  }
+
+  async function saveGalleryEdit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingGallery) return;
+    setSavingGalleryEdit(true);
+    try {
+      const res = await adminFetch(
+        `/api/admin/collections/gallery/${editingGallery.id}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: editingGallery.title,
+            caption: editingGallery.caption,
+            category: editingGallery.category,
+            image: editingGallery.image,
+            focalPoint: editingGallery.focalPoint || "50% 50%",
+            imageFit: editingGallery.imageFit || "cover",
+            alt: editingGallery.alt || editingGallery.title,
+          }),
+        }
+      );
+      if (res.status === 401 || res.status === 403) return;
+      if (!res.ok) {
+        const j = await res.json();
+        toast.error(j.error || "Could not save gallery item");
+        return;
+      }
+      setGallery((prev) =>
+        prev.map((g) => (g.id === editingGallery.id ? editingGallery : g))
+      );
+      toast.success("Gallery item updated");
+      setEditingGallery(null);
+    } finally {
+      setSavingGalleryEdit(false);
     }
   }
 
@@ -317,15 +409,16 @@ export function SettingsManager({
                 />
               </div>
 
-              <div className="sm:col-span-2 space-y-1">
-                <label className="text-xs font-bold uppercase text-muted-foreground">
-                  Hero Image Path or URL
-                </label>
-                <Input
+              <div className="sm:col-span-2">
+                <ImageUploadField
+                  label="Hero Background Image"
+                  folder="settings"
                   required
                   value={settings.heroImage}
-                  onChange={(e) =>
-                    setSettings({ ...settings, heroImage: e.target.value })
+                  onChange={(url) => setSettings({ ...settings, heroImage: url })}
+                  focalPoint={settings.heroFocalPoint}
+                  onFocalPointChange={(fp) =>
+                    setSettings({ ...settings, heroFocalPoint: fp })
                   }
                 />
               </div>
@@ -480,26 +573,94 @@ export function SettingsManager({
         </TabsContent>
 
         <TabsContent value="gallery" className="space-y-6">
+          {/* Bulk multi-select upload for Gallery */}
+          <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold">
+                  Quick Multi-Photo Upload
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Select multiple trip photos at once to create gallery items immediately.
+                </p>
+              </div>
+              <div className="w-full sm:w-48">
+                <Select
+                  value={multiCategory}
+                  onValueChange={(val) =>
+                    setMultiCategory(val as GalleryCategory)
+                  }
+                >
+                  <SelectTrigger aria-label="Default category for multi-upload">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Fleet">Fleet</SelectItem>
+                    <SelectItem value="Group Trips">Group Trips</SelectItem>
+                    <SelectItem value="Pilgrimage">Pilgrimage</SelectItem>
+                    <SelectItem value="Coastal & Hills">
+                      Coastal &amp; Hills
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <ImageUploadField
+              label="Upload Multiple Gallery Photos"
+              folder="gallery"
+              multiple
+              value=""
+              onChange={() => {}}
+              onMultiUploaded={(items) => void handleMultiGalleryUpload(items)}
+            />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {gallery.map((g) => (
               <div
                 key={g.id}
-                className="rounded-2xl border border-border bg-card p-4 space-y-2"
+                className="rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="secondary">{g.category}</Badge>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => deleteGalleryItem(g.id)}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                <div className="relative aspect-[16/10] w-full bg-muted">
+                  <Image
+                    src={optimizeCloudinaryUrl(g.image)}
+                    alt={g.alt || g.title}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    style={{ objectPosition: g.focalPoint || "50% 50%" }}
+                    className="object-cover"
+                  />
                 </div>
-                <p className="font-bold text-sm">{g.title}</p>
-                <p className="text-xs text-muted-foreground">{g.caption}</p>
-                <p className="text-[11px] text-muted-foreground truncate">{g.image}</p>
+                <div className="p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge variant="secondary">{g.category}</Badge>
+                    <div className="inline-flex items-center gap-1">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Edit ${g.title}`}
+                        onClick={() => setEditingGallery({ ...g })}
+                      >
+                        <Edit3 className="h-4 w-4 text-primary" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Delete ${g.title}`}
+                        onClick={() => deleteGalleryItem(g.id)}
+                      >
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </div>
+                  </div>
+                  <p className="font-bold text-sm">{g.title}</p>
+                  <p className="text-xs text-muted-foreground line-clamp-2">
+                    {g.caption}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -508,15 +669,25 @@ export function SettingsManager({
             onSubmit={addGalleryItem}
             className="rounded-2xl border border-border bg-card p-5 space-y-4"
           >
-            <h2 className="text-base font-bold">Add Gallery Photo</h2>
+            <h2 className="text-base font-bold">Add Single Gallery Photo</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Input
                 required
                 placeholder="Photo Title"
                 value={newGallery.title}
-                onChange={(e) =>
-                  setNewGallery({ ...newGallery, title: e.target.value })
-                }
+                onChange={(e) => {
+                  const title = e.target.value;
+                  setNewGallery((prev) => ({
+                    ...prev,
+                    title,
+                    alt:
+                      !prev.alt || prev.alt === `${prev.title} — Vedhamya Tours N Travels`
+                        ? title
+                          ? `${title} — Vedhamya Tours N Travels`
+                          : ""
+                        : prev.alt,
+                  }));
+                }}
               />
               <Select
                 value={newGallery.category}
@@ -538,25 +709,14 @@ export function SettingsManager({
                 </SelectContent>
               </Select>
               <Input
-                required
-                placeholder="Image Path (/media/photos/...) or HTTPS URL"
-                value={newGallery.image}
-                onChange={(e) =>
-                  setNewGallery({ ...newGallery, image: e.target.value })
+                placeholder={
+                  newGallery.title
+                    ? `Alt text (suggested: ${newGallery.title})`
+                    : "Accessible Alt Text"
                 }
-              />
-              <Input
-                placeholder="Accessible Alt Text"
                 value={newGallery.alt}
                 onChange={(e) =>
                   setNewGallery({ ...newGallery, alt: e.target.value })
-                }
-              />
-              <Input
-                placeholder="Focal Point (optional, e.g. 50% 35%)"
-                value={newGallery.focalPoint}
-                onChange={(e) =>
-                  setNewGallery({ ...newGallery, focalPoint: e.target.value })
                 }
               />
               <Select
@@ -577,6 +737,19 @@ export function SettingsManager({
                 </SelectContent>
               </Select>
             </div>
+
+            <ImageUploadField
+              label="Gallery Photo"
+              folder="gallery"
+              required
+              value={newGallery.image}
+              onChange={(url) => setNewGallery({ ...newGallery, image: url })}
+              focalPoint={newGallery.focalPoint}
+              onFocalPointChange={(fp) =>
+                setNewGallery({ ...newGallery, focalPoint: fp })
+              }
+            />
+
             <Textarea
               required
               placeholder="Caption..."
@@ -586,10 +759,136 @@ export function SettingsManager({
               }
             />
             <Button type="submit" disabled={addingGallery}>
-              {addingGallery ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+              {addingGallery ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Plus className="h-4 w-4" />
+              )}
               Add Gallery Item
             </Button>
           </form>
+
+          <Dialog
+            open={Boolean(editingGallery)}
+            onOpenChange={(o) => !o && setEditingGallery(null)}
+          >
+            <DialogContent className="max-w-xl">
+              {editingGallery ? (
+                <>
+                  <DialogHeader>
+                    <DialogTitle>Edit Gallery Item</DialogTitle>
+                  </DialogHeader>
+                  <form onSubmit={saveGalleryEdit} className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <Input
+                        required
+                        placeholder="Photo Title"
+                        value={editingGallery.title}
+                        onChange={(e) =>
+                          setEditingGallery({
+                            ...editingGallery,
+                            title: e.target.value,
+                          })
+                        }
+                      />
+                      <Select
+                        value={editingGallery.category}
+                        onValueChange={(val) =>
+                          setEditingGallery({
+                            ...editingGallery,
+                            category: val as GalleryCategory,
+                          })
+                        }
+                      >
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Fleet">Fleet</SelectItem>
+                          <SelectItem value="Group Trips">Group Trips</SelectItem>
+                          <SelectItem value="Pilgrimage">Pilgrimage</SelectItem>
+                          <SelectItem value="Coastal & Hills">
+                            Coastal &amp; Hills
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <Input
+                        placeholder="Alt Text"
+                        value={editingGallery.alt}
+                        onChange={(e) =>
+                          setEditingGallery({
+                            ...editingGallery,
+                            alt: e.target.value,
+                          })
+                        }
+                      />
+                      <Select
+                        value={editingGallery.imageFit || "cover"}
+                        onValueChange={(val) =>
+                          setEditingGallery({
+                            ...editingGallery,
+                            imageFit: val as "cover" | "contain",
+                          })
+                        }
+                      >
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="cover">Cover (fill frame)</SelectItem>
+                          <SelectItem value="contain">
+                            Contain (show full subject)
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <ImageUploadField
+                      label="Gallery Photo"
+                      folder="gallery"
+                      required
+                      value={editingGallery.image}
+                      onChange={(url) =>
+                        setEditingGallery({ ...editingGallery, image: url })
+                      }
+                      focalPoint={editingGallery.focalPoint}
+                      onFocalPointChange={(fp) =>
+                        setEditingGallery({
+                          ...editingGallery,
+                          focalPoint: fp,
+                        })
+                      }
+                    />
+                    <Textarea
+                      required
+                      placeholder="Caption"
+                      value={editingGallery.caption}
+                      onChange={(e) =>
+                        setEditingGallery({
+                          ...editingGallery,
+                          caption: e.target.value,
+                        })
+                      }
+                    />
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setEditingGallery(null)}
+                      >
+                        Cancel
+                      </Button>
+                      <Button type="submit" disabled={savingGalleryEdit}>
+                        {savingGalleryEdit ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : null}
+                        Save Changes
+                      </Button>
+                    </div>
+                  </form>
+                </>
+              ) : null}
+            </DialogContent>
+          </Dialog>
         </TabsContent>
       </Tabs>
     </div>

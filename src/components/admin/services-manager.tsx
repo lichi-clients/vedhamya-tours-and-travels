@@ -1,9 +1,12 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { Edit3, Eye, EyeOff, Loader2, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { adminFetch } from "@/lib/admin-fetch";
+import { optimizeCloudinaryUrl } from "@/lib/image-url";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -195,15 +198,30 @@ export function ServicesManager({ initialServices }: { initialServices: Service[
             key={s.id}
             className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4 shadow-xs"
           >
-            <div className="space-y-2">
-              <div className="flex gap-1.5">
-                <Badge variant={s.published ? "success" : "secondary"}>
-                  {s.published ? "Published" : "Draft"}
-                </Badge>
-                <Badge variant="outline">{s.icon}</Badge>
+            <div className="flex items-start gap-3.5">
+              <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
+                <Image
+                  src={optimizeCloudinaryUrl(s.image)}
+                  alt={s.title}
+                  fill
+                  unoptimized
+                  sizes="96px"
+                  style={{ objectPosition: s.focalPoint || "50% 50%" }}
+                  className="object-cover"
+                />
               </div>
-              <h2 className="text-lg font-bold text-foreground">{s.title}</h2>
-              <p className="text-xs text-muted-foreground">{s.shortDescription}</p>
+              <div className="space-y-1.5 min-w-0 flex-1">
+                <div className="flex gap-1.5">
+                  <Badge variant={s.published ? "success" : "secondary"}>
+                    {s.published ? "Published" : "Draft"}
+                  </Badge>
+                  <Badge variant="outline">{s.icon}</Badge>
+                </div>
+                <h2 className="text-lg font-bold text-foreground">{s.title}</h2>
+                <p className="text-xs text-muted-foreground line-clamp-2">
+                  {s.shortDescription}
+                </p>
+              </div>
             </div>
 
             <div className="pt-3 border-t border-border flex flex-wrap gap-2">
@@ -288,30 +306,6 @@ export function ServicesManager({ initialServices }: { initialServices: Service[
 
               <div className="space-y-1">
                 <label className="text-xs font-bold uppercase text-muted-foreground">
-                  Image Path / URL *
-                </label>
-                <Input
-                  required
-                  value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-muted-foreground">
-                  Focal Point (Optional)
-                </label>
-                <Input
-                  placeholder="50% 50%"
-                  value={form.focalPoint || ""}
-                  onChange={(e) =>
-                    setForm({ ...form, focalPoint: e.target.value })
-                  }
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-muted-foreground">
                   Image Fit (Optional)
                 </label>
                 <Select
@@ -328,6 +322,20 @@ export function ServicesManager({ initialServices }: { initialServices: Service[
                     <SelectItem value="contain">Contain (show full subject)</SelectItem>
                   </SelectContent>
                 </Select>
+              </div>
+
+              <div className="sm:col-span-2">
+                <ImageUploadField
+                  label="Service Photo"
+                  folder="services"
+                  required
+                  value={form.image}
+                  onChange={(url) => setForm({ ...form, image: url })}
+                  focalPoint={form.focalPoint}
+                  onFocalPointChange={(fp) =>
+                    setForm({ ...form, focalPoint: fp })
+                  }
+                />
               </div>
 
               <div className="sm:col-span-2 space-y-1">

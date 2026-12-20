@@ -35,4 +35,5 @@ next-env.d.ts
 /_backup_before_visual_pass
 /_backup_before_issue_fix
 /_backup_before_stream_fix
+/_backup_before_upload_feature
 /*.zip

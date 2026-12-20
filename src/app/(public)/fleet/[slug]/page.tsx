@@ -95,16 +95,34 @@ async function VehicleDetailContent({
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-border bg-card shadow-md">
-              <div className="relative aspect-[16/10] w-full">
-                <SmartImage
-                  src={vehicle.image}
-                  alt={vehicle.name}
-                  focalPoint={vehicle.focalPoint || "50% 58%"}
-                  imageFit={vehicle.imageFit || "cover"}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
+            <div className="lg:col-span-6 space-y-3">
+              <div className="rounded-2xl overflow-hidden border border-border bg-card shadow-md">
+                <div className="relative aspect-[16/10] w-full">
+                  <SmartImage
+                    src={vehicle.image}
+                    alt={vehicle.name}
+                    focalPoint={vehicle.focalPoint || "50% 58%"}
+                    imageFit={vehicle.imageFit || "cover"}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </div>
               </div>
+              {(vehicle.images?.length ?? 0) > 0 ? (
+                <div className="grid grid-cols-3 gap-2.5">
+                  {vehicle.images!.map((extraSrc, idx) => (
+                    <div
+                      key={`${extraSrc}-${idx}`}
+                      className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-muted"
+                    >
+                      <SmartImage
+                        src={extraSrc}
+                        alt={`${vehicle.name} view ${idx + 2}`}
+                        sizes="(max-width: 1024px) 33vw, 18vw"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : null}
             </div>
 
             <div className="lg:col-span-6 space-y-6">

@@ -1,9 +1,12 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { Edit3, Eye, EyeOff, Loader2, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { adminFetch } from "@/lib/admin-fetch";
+import { optimizeCloudinaryUrl } from "@/lib/image-url";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -229,16 +232,29 @@ export function ToursManager({ initialTours }: { initialTours: Tour[] }) {
             key={t.id}
             className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4 shadow-xs"
           >
-            <div className="space-y-2">
-              <div className="flex flex-wrap gap-1.5">
-                <Badge variant={t.published ? "success" : "secondary"}>
-                  {t.published ? "Published" : "Draft"}
-                </Badge>
-                <Badge variant="outline">{t.destination}</Badge>
-                <Badge variant="secondary">{t.suggestedDuration}</Badge>
+            <div className="flex items-start gap-3.5">
+              <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
+                <Image
+                  src={optimizeCloudinaryUrl(t.image)}
+                  alt={t.title}
+                  fill
+                  unoptimized
+                  sizes="96px"
+                  style={{ objectPosition: t.focalPoint || "50% 45%" }}
+                  className="object-cover"
+                />
               </div>
-              <h2 className="text-lg font-bold text-foreground">{t.title}</h2>
-              <p className="text-xs text-muted-foreground line-clamp-2">{t.summary}</p>
+              <div className="space-y-1.5 min-w-0 flex-1">
+                <div className="flex flex-wrap gap-1.5">
+                  <Badge variant={t.published ? "success" : "secondary"}>
+                    {t.published ? "Published" : "Draft"}
+                  </Badge>
+                  <Badge variant="outline">{t.destination}</Badge>
+                  <Badge variant="secondary">{t.suggestedDuration}</Badge>
+                </div>
+                <h2 className="text-lg font-bold text-foreground">{t.title}</h2>
+                <p className="text-xs text-muted-foreground line-clamp-2">{t.summary}</p>
+              </div>
             </div>
 
             <div className="pt-3 border-t border-border flex flex-wrap gap-2">
@@ -338,30 +354,6 @@ export function ToursManager({ initialTours }: { initialTours: Tour[] }) {
 
               <div className="space-y-1">
                 <label className="text-xs font-bold uppercase text-muted-foreground">
-                  Image Path / URL *
-                </label>
-                <Input
-                  required
-                  value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-muted-foreground">
-                  Focal Point (Optional, e.g. 50% 35%)
-                </label>
-                <Input
-                  placeholder="50% 50%"
-                  value={form.focalPoint || ""}
-                  onChange={(e) =>
-                    setForm({ ...form, focalPoint: e.target.value })
-                  }
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-muted-foreground">
                   Image Fit (Optional)
                 </label>
                 <select
@@ -377,6 +369,20 @@ export function ToursManager({ initialTours }: { initialTours: Tour[] }) {
                   <option value="cover">Cover (fill frame)</option>
                   <option value="contain">Contain (show full subject)</option>
                 </select>
+              </div>
+
+              <div className="sm:col-span-2">
+                <ImageUploadField
+                  label="Tour Destination Photo"
+                  folder="tours"
+                  required
+                  value={form.image}
+                  onChange={(url) => setForm({ ...form, image: url })}
+                  focalPoint={form.focalPoint}
+                  onFocalPointChange={(fp) =>
+                    setForm({ ...form, focalPoint: fp })
+                  }
+                />
               </div>
 
               <div className="sm:col-span-2 space-y-1">

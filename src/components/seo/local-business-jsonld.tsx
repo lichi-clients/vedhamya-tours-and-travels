@@ -10,7 +10,9 @@ export function LocalBusinessJsonLd({ settings }: { settings: SiteSettings }) {
     description: settings.seoDescription,
     url: siteUrl,
     telephone: `+91${settings.phone.replace(/\D/g, "").slice(-10)}`,
-    image: `${siteUrl}${settings.heroImage}`,
+    image: settings.heroImage.startsWith("http")
+      ? settings.heroImage
+      : `${siteUrl}${settings.heroImage}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "19 Huskur and Huskur Post, Hobli North, Dasanapura",

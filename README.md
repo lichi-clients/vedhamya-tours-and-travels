@@ -90,6 +90,27 @@ Copy `.env.example` to `.env.local` and fill in values:
 | `ADMIN_EMAILS` | Server-only | Comma-separated allowlist of admin emails |
 | `SESSION_SECRET` | Server-only | Random 32+ char secret for signing `__vedhamya_admin` cookie |
 | `NEXT_PUBLIC_SITE_URL` | Public | Production canonical URL (e.g., `https://vedhamyatravels.in`) |
+| `CLOUDINARY_CLOUD_NAME` | Server-only | Cloudinary cloud name for admin photo uploads (free plan) |
+| `CLOUDINARY_API_KEY` | Server-only | Cloudinary API key (server-side signed uploads only) |
+| `CLOUDINARY_API_SECRET` | Server-only | Cloudinary API secret (**never** prefix with `NEXT_PUBLIC_`) |
+
+---
+
+## 3A. Cloudinary Image Upload Setup (Free Plan — No Card Required)
+
+Admin forms for **Fleet**, **Tours**, **Services**, **Site Settings (Hero)**, and **Gallery** include an **Upload image** button with automatic client-side WebP optimization (max 1920px longest side, ≤ 1.5 MB) and a visual focal-point picker.
+
+1. Create a free account at [Cloudinary](https://cloudinary.com/) (25 monthly credits, up to 10 MB per image on the free plan; no credit card required).
+2. From the Cloudinary **Dashboard**, copy:
+   - **Cloud name** → `CLOUDINARY_CLOUD_NAME`
+   - **API Key** → `CLOUDINARY_API_KEY`
+   - **API Secret** → `CLOUDINARY_API_SECRET`
+3. Add those 3 variables to `.env.local` for local development **and** to **Vercel Project Settings → Environment Variables** for production.
+4. **How uploads work:**
+   - When you click **Upload image** (or drag-and-drop), your browser first resizes and converts the photo to WebP, then uploads it to `POST /api/admin/upload`.
+   - The server verifies your admin session cookie, checks the file's magic bytes (only genuine JPEG, PNG, and WebP up to 8 MB are allowed), signs the request with `CLOUDINARY_API_SECRET` via SHA-1, and stores the image under `vedhamya/<folder>` in Cloudinary.
+   - Public pages deliver Cloudinary images with automatic format/quality optimization (`f_auto,q_auto`).
+   - If Cloudinary env vars are not set yet, the upload box shows a notice and automatically opens the **Advanced** manual path/URL input so existing `/media/...` paths and URLs continue to work without crashing.
 
 ---
 

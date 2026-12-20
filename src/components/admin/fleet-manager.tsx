@@ -1,9 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Edit3, Eye, EyeOff, Loader2, Plus, Trash2 } from "lucide-react";
+import Image from "next/image";
+import { Edit3, Eye, EyeOff, Loader2, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { adminFetch } from "@/lib/admin-fetch";
+import { optimizeCloudinaryUrl } from "@/lib/image-url";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,6 +38,7 @@ const EMPTY_VEHICLE: Omit<Vehicle, "id" | "createdAt" | "updatedAt"> = {
   acType: "AC",
   luggageNote: "",
   image: "/media/photos/innova-crysta-twin.webp",
+  images: [],
   focalPoint: "50% 58%",
   imageFit: "cover",
   features: [],
@@ -75,6 +79,7 @@ export function FleetManager({ initialVehicles }: { initialVehicles: Vehicle[] }
       acType: v.acType,
       luggageNote: v.luggageNote || "",
       image: v.image,
+      images: v.images || [],
       focalPoint: v.focalPoint || "50% 58%",
       imageFit: v.imageFit || "cover",
       features: v.features,
@@ -211,23 +216,33 @@ export function FleetManager({ initialVehicles }: { initialVehicles: Vehicle[] }
             className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4 shadow-xs"
           >
             <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex flex-wrap gap-1.5 mb-1.5">
+              <div className="flex items-start gap-3.5">
+                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
+                  <Image
+                    src={optimizeCloudinaryUrl(v.image)}
+                    alt={v.name}
+                    fill
+                    unoptimized
+                    sizes="96px"
+                    style={{ objectPosition: v.focalPoint || "50% 58%" }}
+                    className="object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap gap-1.5 mb-1">
                     <Badge variant={v.published ? "success" : "secondary"}>
                       {v.published ? "Published" : "Unpublished Draft"}
                     </Badge>
                     <Badge variant="outline">{v.category}</Badge>
                   </div>
                   <h2 className="text-lg font-bold text-foreground">{v.name}</h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">{v.tagline}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
+                    {v.tagline}
+                  </p>
                 </div>
               </div>
 
               <div className="text-xs text-muted-foreground space-y-1">
-                <p>
-                  <strong>Image:</strong> <code>{v.image}</code>
-                </p>
                 <p>
                   <strong>Seats:</strong>{" "}
                   {v.seats ? `${v.seats} seats` : v.seatsLabel || "Not specified yet"}
@@ -380,49 +395,101 @@ export function FleetManager({ initialVehicles }: { initialVehicles: Vehicle[] }
                 />
               </div>
 
-              <div className="sm:col-span-2 space-y-1">
-                <label className="text-xs font-bold uppercase text-muted-foreground">
-                  Image Path or HTTPS URL *
-                </label>
-                <Input
+              <div className="sm:col-span-2 space-y-3">
+                <ImageUploadField
+                  label="Main Vehicle Photo"
+                  folder="vehicles"
                   required
-                  placeholder="/media/photos/innova-crysta-twin.webp"
                   value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-muted-foreground">
-                  Focal Point (Optional)
-                </label>
-                <Input
-                  placeholder="e.g., 50% 58%"
-                  value={form.focalPoint || ""}
-                  onChange={(e) =>
-                    setForm({ ...form, focalPoint: e.target.value })
+                  onChange={(url) => setForm({ ...form, image: url })}
+                  focalPoint={form.focalPoint}
+                  onFocalPointChange={(fp) =>
+                    setForm({ ...form, focalPoint: fp })
                   }
                 />
-              </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-muted-foreground">
-                  Image Fit (Optional)
-                </label>
-                <Select
-                  value={form.imageFit || "cover"}
-                  onValueChange={(val) =>
-                    setForm({ ...form, imageFit: val as "cover" | "contain" })
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="cover">Cover (fill frame)</SelectItem>
-                    <SelectItem value="contain">Contain (show full subject)</SelectItem>
-                  </SelectContent>
-                </Select>
+                <div className="space-y-1">
+                  <label className="text-xs font-bold uppercase text-muted-foreground">
+                    Image Fit (Optional)
+                  </label>
+                  <Select
+                    value={form.imageFit || "cover"}
+                    onValueChange={(val) =>
+                      setForm({ ...form, imageFit: val as "cover" | "contain" })
+                    }
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="cover">Cover (fill frame)</SelectItem>
+                      <SelectItem value="contain">
+                        Contain (show full subject)
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Optional extra vehicle photos */}
+                <div className="space-y-2 pt-2">
+                  {(form.images?.length ?? 0) > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {form.images!.map((extraUrl, idx) => (
+                        <div
+                          key={`${extraUrl}-${idx}`}
+                          className="relative h-16 w-24 overflow-hidden rounded-lg border border-border bg-muted"
+                        >
+                          <Image
+                            src={optimizeCloudinaryUrl(extraUrl)}
+                            alt={`Extra photo ${idx + 1}`}
+                            fill
+                            unoptimized
+                            sizes="96px"
+                            className="object-cover"
+                          />
+                          <button
+                            type="button"
+                            aria-label="Remove extra photo"
+                            onClick={() =>
+                              setForm({
+                                ...form,
+                                images: (form.images || []).filter(
+                                  (_, i) => i !== idx
+                                ),
+                              })
+                            }
+                            className="absolute top-1 right-1 h-5 w-5 rounded-full bg-black/70 text-white flex items-center justify-center cursor-pointer"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  <ImageUploadField
+                    label="Extra Vehicle Photos (Optional)"
+                    folder="vehicles"
+                    multiple
+                    value=""
+                    onChange={(url) => {
+                      if (!url) return;
+                      setForm((prev) => ({
+                        ...prev,
+                        images: [...(prev.images || []), url],
+                      }));
+                    }}
+                    onMultiUploaded={(items) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        images: [
+                          ...(prev.images || []),
+                          ...items.map((it) => it.url),
+                        ],
+                      }))
+                    }
+                  />
+                </div>
               </div>
 
               <div className="sm:col-span-2 space-y-1">

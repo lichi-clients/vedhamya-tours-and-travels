@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { Expand } from "lucide-react";
+import { optimizeCloudinaryUrl } from "@/lib/image-url";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -91,7 +92,7 @@ export function GalleryGrid({
             >
               <div className="relative w-full overflow-hidden bg-muted">
                 <Image
-                  src={item.image}
+                  src={optimizeCloudinaryUrl(item.image)}
                   alt={item.alt || item.title}
                   width={dims.w}
                   height={dims.h}
@@ -133,7 +134,7 @@ export function GalleryGrid({
               </DialogHeader>
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-black/95">
                 <Image
-                  src={activeItem.image}
+                  src={optimizeCloudinaryUrl(activeItem.image)}
                   alt={activeItem.alt || activeItem.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 800px"

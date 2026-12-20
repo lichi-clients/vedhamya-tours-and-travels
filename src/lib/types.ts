@@ -63,6 +63,7 @@ export interface Vehicle {
   acType: string;
   luggageNote?: string;
   image: string;
+  images?: string[];
   focalPoint?: string;
   imageFit?: ImageFitMode;
   source?: ImageSourceKind;

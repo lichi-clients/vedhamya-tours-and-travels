@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rev-pritam",
+    "author": "Pritam Mukherjee",
+    "badge": "5★ Google Review",
+    "rating": 5,
+    "excerpt": "We availed the service for our family vacation from Bangalore to Coorg and back. The experience was absolutely fantastic. The car was clean and very well maintained. Not only did Mr. Kiran help us with the itinerary he was very punctual and well spoken.",
+    "routeTag": "Bangalore → Coorg Family Trip",
+    "published": true,
+    "sortOrder": 1,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "rev-pavithra",
+    "author": "Pavithra A",
+    "badge": "5★ Google Review",
+    "rating": 5,
+    "excerpt": "The driver was friendly, polite, well mannered and drove with great care. The bus was clean and well-maintained, making the journey very comfortable. Felt safe throughout the ride and appreciated the driver's professionalism.",
+    "routeTag": "Group Bus Journey",
+    "published": true,
+    "sortOrder": 2,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "rev-shreenivas",
+    "author": "Shreenivas Shenoy",
+    "badge": "Local Guide · 5★ Google Review",
+    "rating": 5,
+    "excerpt": "Kiran is a very professional tour operator. We have been using his services since past 4 years without any issues. His vehicles are well maintained and clean. He is very knowledgeable about tour routes and makes the journey comfortable.",
+    "routeTag": "Repeat Tour Customer",
+    "published": true,
+    "sortOrder": 3,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "rev-rakshith",
+    "author": "Rakshith P",
+    "badge": "5★ Google Review",
+    "rating": 5,
+    "excerpt": "Heartfelt appreciation for the dedication and commitment shown by the drivers from Vedhamya Tours and Travels. Meticulous planning, punctuality, and unwavering commitment to safety.",
+    "routeTag": "Verified Google Review",
+    "published": true,
+    "sortOrder": 4,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "id": "innova-crysta",
+    "slug": "toyota-innova-crysta",
+    "name": "Toyota Innova Crysta",
+    "category": "SUV / MUV",
+    "tagline": "Flagship family & highway MUV (White & Grey fleet)",
+    "description": "Our verified Toyota Innova Crysta vehicles (available in White and Grey) are maintained for smooth highway cruising, hill-station climbs, and multi-day family or pilgrimage trips from Bengaluru. Equipped with dual-zone AC, spacious legroom, and roof carrier support for outstation luggage.",
+    "seats": null,
+    "seatsLabel": "Spacious family & group cabin — confirm seating with Kiran",
+    "acType": "Dual-Zone Climate AC",
+    "luggageNote": "Generous boot + roof luggage carrier available",
+    "image": "/media/photos/innova-crysta-twin.webp",
+    "focalPoint": "50% 58%",
+    "imageFit": "cover",
+    "source": "real",
+    "features": [
+      "White & Grey well-maintained fleet",
+      "Roof luggage carrier for outstation trips",
+      "Comfortable reclining captain / bench seating",
+      "Clean, sanitized cabin before every trip",
+      "Route-experienced Karnataka & South India driver"
+    ],
+    "idealFor": [
+      "Family Outstation Trips",
+      "Coorg & Chikmagalur Hills",
+      "Airport & VIP Transfers",
+      "Temple Pilgrimage Circuits"
+    ],
+    "fareLabel": "Call for fare",
+    "featured": true,
+    "published": true,
+    "sortOrder": 1,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "swift-dzire",
+    "slug": "maruti-swift-dzire",
+    "name": "Maruti Swift Dzire",
+    "category": "Sedan",
+    "tagline": "Compact AC sedan for city, airport & couple getaways (Draft)",
+    "description": "Unpublished draft listing ready for owner confirmation. Ideal for local Bengaluru rides, Kempegowda Airport drops, and small-family outstation visits.",
+    "seats": null,
+    "seatsLabel": "",
+    "acType": "AC",
+    "luggageNote": "Standard sedan boot space",
+    "image": "/media/photos/innova-crysta-twin.webp",
+    "features": [
+      "Air-conditioned cabin",
+      "Ideal for city & airport runs",
+      "Clean interiors"
+    ],
+    "idealFor": [
+      "Airport Transfers",
+      "Local Bengaluru Packages",
+      "Short Outstation Drops"
+    ],
+    "fareLabel": "Get a quote",
+    "featured": false,
+    "published": false,
+    "sortOrder": 2,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "maruti-ertiga",
+    "slug": "maruti-ertiga",
+    "name": "Maruti Ertiga",
+    "category": "SUV / MUV",
+    "tagline": "Practical 3-row MPV for medium family outings (Draft)",
+    "description": "Unpublished draft listing ready for owner confirmation. Suitable for weekend hill trips, temple visits, and family functions around Karnataka.",
+    "seats": null,
+    "seatsLabel": "",
+    "acType": "AC with rear vents",
+    "luggageNote": "Foldable rear row for extra luggage",
+    "image": "/media/photos/innova-crysta-twin.webp",
+    "features": [
+      "Rear AC vents",
+      "Comfortable 3-row seating",
+      "Smooth highway ride"
+    ],
+    "idealFor": [
+      "Weekend Family Trips",
+      "Temple Tours",
+      "Airport Group Pickups"
+    ],
+    "fareLabel": "Get a quote",
+    "featured": false,
+    "published": false,
+    "sortOrder": 3,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "tempo-traveller",
+    "slug": "tempo-traveller",
+    "name": "Force Tempo Traveller",
+    "category": "Tempo Traveller",
+    "tagline": "Group travel van for extended families & pilgrimages (Draft)",
+    "description": "Unpublished draft listing ready for owner confirmation. Designed for group pilgrimages, Belur-Halebidu heritage circuits, corporate offsites, and multi-family holidays.",
+    "seats": null,
+    "seatsLabel": "",
+    "acType": "AC / Non-AC options (confirm on call)",
+    "luggageNote": "Dedicated rear & carrier luggage space",
+    "image": "/media/photos/belur-hoysala-group-trip.webp",
+    "features": [
+      "High-roof standing comfort",
+      "Pushback seats for long journeys",
+      "Ample luggage space for group tours"
+    ],
+    "idealFor": [
+      "Extended Family Pilgrimages",
+      "Corporate Team Outings",
+      "College & Friends Trips"
+    ],
+    "fareLabel": "Get a quote",
+    "featured": false,
+    "published": false,
+    "sortOrder": 4,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "ac-bus",
+    "slug": "ac-luxury-bus",
+    "name": "AC Private Tour Bus",
+    "category": "Bus",
+    "tagline": "Spacious coach for weddings, college tours & large groups (Draft)",
+    "description": "Unpublished draft listing ready for owner confirmation. Clean, comfortable coach transport for wedding guest shuttles, large family pilgrimages, and institutional trips.",
+    "seats": null,
+    "seatsLabel": "",
+    "acType": "AC",
+    "luggageNote": "Under-deck luggage bays",
+    "image": "/media/photos/belur-hoysala-group-trip.webp",
+    "features": [
+      "Clean, well-maintained interiors",
+      "Experienced highway & ghat drivers",
+      "Ideal for large group coordination"
+    ],
+    "idealFor": [
+      "Wedding Guest Transport",
+      "College & School Excursions",
+      "Large Group Pilgrimages"
+    ],
+    "fareLabel": "Call for fare",
+    "featured": false,
+    "published": false,
+    "sortOrder": 5,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  }
+]

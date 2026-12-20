@@ -1,0 +1,38 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Misc
+.DS_Store
+*.pem
+
+# Env files (keep .env.example)
+.env*
+!.env.example
+
+# Firebase / Service accounts
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Input zip & temporary extracted source assets
+/_input
+/_backup_before_visual_pass
+/_backup_before_issue_fix
+/_backup_before_stream_fix
+/*.zip

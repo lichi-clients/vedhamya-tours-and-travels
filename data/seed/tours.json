@@ -1,0 +1,422 @@
+[
+  {
+    "id": "coorg-family-getaway",
+    "slug": "coorg-family-getaway",
+    "title": "Coorg Coffee Hills & Abbey Falls Tour",
+    "destination": "Coorg (Kodagu)",
+    "region": "Karnataka Hill Station",
+    "suggestedDuration": "2 Nights / 3 Days (Customizable)",
+    "summary": "A relaxed family road trip from Bengaluru to misty Kodagu coffee estates, viewpoints, and Dubare riverbanks with custom itinerary planning.",
+    "highlights": [
+      "Raja's Seat sunset & Madikeri Fort",
+      "Abbey Falls & Mandalpatti viewpoint",
+      "Dubare Elephant Camp & Nisargadhama",
+      "Talacauvery & Bhagamandala temple visit"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Bengaluru to Madikeri",
+        "details": "Early morning pickup from Bengaluru / Dasanapura, en route visit to Bylakuppe Golden Temple and Kaveri Nisargadhama, evening at Raja's Seat."
+      },
+      {
+        "day": "Day 2",
+        "title": "Coorg Sightseeing",
+        "details": "Morning drive to Talacauvery and Bhagamandala, afternoon visit to Abbey Falls and local coffee & spice estates."
+      },
+      {
+        "day": "Day 3",
+        "title": "Dubare & Return to Bengaluru",
+        "details": "Morning stop at Dubare riverside, comfortable highway drive back to Bengaluru with evening drop."
+      }
+    ],
+    "vehicleOptions": [
+      "Toyota Innova Crysta",
+      "Group Tempo Traveller / Bus (on request)"
+    ],
+    "inclusions": [
+      "Private vehicle & route-experienced driver",
+      "Flexible sightseeing stops as discussed",
+      "Direct coordination with Kiran for itinerary adjustments"
+    ],
+    "exclusions": [
+      "Toll, parking, and state/forest entry fees (billed as per actuals)",
+      "Driver bata / night charges (clarified in quote)",
+      "Accommodation, meals, and attraction entry tickets"
+    ],
+    "fareLabel": "Get a quote",
+    "image": "/media/generated/coorg-hills.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": true,
+    "published": true,
+    "sortOrder": 1,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "belur-halebidu-temple-circuit",
+    "slug": "belur-halebidu-temple-circuit",
+    "title": "Belur, Halebidu & Shravanabelagola Heritage Circuit",
+    "destination": "Belur – Halebidu",
+    "region": "Hassan Heritage Belt, Karnataka",
+    "suggestedDuration": "1 Day or 1 Night / 2 Days",
+    "summary": "Explore intricate Hoysala stone architecture at Chennakeshava Temple in Belur and Hoysaleswara Temple in Halebidu—ideal for families and groups.",
+    "highlights": [
+      "Chennakeshava Temple, Belur",
+      "Hoysaleswara Temple, Halebidu",
+      "Shravanabelagola Vindhyagiri hill stop",
+      "Optional Yagachi dam & coffee belt stop"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Bengaluru to Hassan, Belur & Halebidu",
+        "details": "Convenient morning departure via NH-75 (Nelamangala–Hassan highway), temple heritage visits at Belur and Halebidu, and return to Bengaluru or overnight stay."
+      }
+    ],
+    "vehicleOptions": [
+      "Toyota Innova Crysta",
+      "Group Tempo Traveller / Bus (on request)"
+    ],
+    "inclusions": [
+      "Clean, comfortable private vehicle",
+      "Experienced driver familiar with NH-75 & temple parking",
+      "Custom pickup anywhere in Bengaluru / Dasanapura"
+    ],
+    "exclusions": [
+      "Toll, parking, and driver allowance (clarified on quote)",
+      "Meals and guide fees at heritage monuments"
+    ],
+    "fareLabel": "Get a quote",
+    "image": "/media/photos/belur-hoysala-group-trip.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "contain",
+    "source": "real",
+    "featured": true,
+    "published": true,
+    "sortOrder": 2,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "mysuru-heritage-tour",
+    "slug": "mysuru-heritage-tour",
+    "title": "Mysuru Royal Palace & Srirangapatna Tour",
+    "destination": "Mysuru",
+    "region": "Old Mysuru Region, Karnataka",
+    "suggestedDuration": "1 Day or 1 Night / 2 Days",
+    "summary": "A classic Bengaluru-to-Mysuru cultural tour covering Srirangapatna shrines, Mysuru Palace, Chamundi Hills, and Brindavan Gardens.",
+    "highlights": [
+      "Ranganathaswamy Temple, Srirangapatna",
+      "Mysuru Palace & Devaraja Market",
+      "Chamundi Hill viewpoint & temple",
+      "Brindavan Gardens evening fountain show"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Bengaluru to Mysuru & Back / Overnight",
+        "details": "Expressway drive with stops at Ramanagara or Maddur, Srirangapatna heritage visit, Mysuru Palace, Chamundi Hill, and Brindavan Gardens."
+      }
+    ],
+    "vehicleOptions": [
+      "Toyota Innova Crysta",
+      "Sedan / Group Bus (on request)"
+    ],
+    "inclusions": [
+      "Doorstep Bengaluru pickup & drop",
+      "Dedicated vehicle and courteous driver"
+    ],
+    "exclusions": [
+      "Expressway tolls, parking & entry tickets",
+      "Food and hotel accommodation"
+    ],
+    "fareLabel": "Get a quote",
+    "image": "/media/generated/mysuru-palace-garden.webp",
+    "focalPoint": "50% 45%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": true,
+    "published": true,
+    "sortOrder": 3,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "chikmagalur-hills-retreat",
+    "slug": "chikmagalur-hills-retreat",
+    "title": "Chikmagalur Mullayanagiri & Baba Budangiri Retreat",
+    "destination": "Chikmagalur",
+    "region": "Malnad Hills, Karnataka",
+    "suggestedDuration": "2 Nights / 3 Days (Customizable)",
+    "summary": "Scenic Western Ghats getaway featuring Mullayanagiri peak, misty coffee trails, waterfalls, and optional Belur stopover.",
+    "highlights": [
+      "Mullayanagiri highest peak viewpoint",
+      "Baba Budangiri & Jhari / Hebbe Falls transfer point",
+      "Hirekolale Lake sunset",
+      "Optional Belur temple stop on the return drive"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Bengaluru to Chikmagalur",
+        "details": "Scenic drive via Hassan with an optional coffee break, afternoon arrival and Hirekolale Lake."
+      },
+      {
+        "day": "Day 2",
+        "title": "Peak & Waterfalls Sightseeing",
+        "details": "Morning ascent toward Mullayanagiri & Seethalayanagiri, afternoon Baba Budangiri circuit."
+      },
+      {
+        "day": "Day 3",
+        "title": "Belur En-Route & Return",
+        "details": "Leisurely breakfast, optional Belur Chennakeshava temple visit, and drive back to Bengaluru."
+      }
+    ],
+    "vehicleOptions": [
+      "Toyota Innova Crysta",
+      "Group Tempo Traveller (on request)"
+    ],
+    "inclusions": [
+      "Ghat-experienced driver & well-maintained AC vehicle",
+      "Flexible pickup from Bengaluru North / Dasanapura or airport"
+    ],
+    "exclusions": [
+      "Local jeep transfers required at waterfalls",
+      "Toll, parking, and driver allowance"
+    ],
+    "fareLabel": "Get a quote",
+    "image": "/media/generated/chikmagalur-peaks.webp",
+    "focalPoint": "50% 45%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": false,
+    "published": true,
+    "sortOrder": 4,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "hampi-heritage-expedition",
+    "slug": "hampi-heritage-expedition",
+    "title": "Hampi & Anegundi UNESCO Heritage Tour",
+    "destination": "Hampi",
+    "region": "North Karnataka",
+    "suggestedDuration": "2 Nights / 3 Days",
+    "summary": "Comfortable long-distance highway journey from Bengaluru to the boulder landscapes, Vijayanagara temples, and Tungabhadra riverbanks of Hampi.",
+    "highlights": [
+      "Virupaksha Temple & Hampi Bazaar",
+      "Vittala Temple & iconic Stone Chariot",
+      "Lotus Mahal, Elephant Stables & Matanga Hill",
+      "Tungabhadra Dam & Anjanadri Hill option"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Bengaluru to Hospet / Hampi",
+        "details": "Morning departure via Tumakuru–Chitradurga highway, evening Virupaksha Temple & Hemakuta sunset."
+      },
+      {
+        "day": "Day 2",
+        "title": "Royal & Sacred Center Tour",
+        "details": "Full-day exploration of Vittala Temple, Queen's Bath, Lotus Mahal, and Elephant Stables."
+      },
+      {
+        "day": "Day 3",
+        "title": "Anjanadri & Return to Bengaluru",
+        "details": "Morning Anjanadri Hill or Tungabhadra Dam visit followed by return drive."
+      }
+    ],
+    "vehicleOptions": [
+      "Toyota Innova Crysta",
+      "Tempo Traveller / Bus (on request)"
+    ],
+    "inclusions": [
+      "Highway-ready vehicle with spacious legroom",
+      "Transparent trip itinerary planned with Kiran"
+    ],
+    "exclusions": [
+      "Highway tolls, parking & state/monument fees",
+      "Accommodation, meals & local electric buggy tickets"
+    ],
+    "fareLabel": "Get a quote",
+    "image": "/media/generated/hampi-boulders-heritage.webp",
+    "focalPoint": "50% 45%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": false,
+    "published": true,
+    "sortOrder": 5,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "ooty-wayanad-hill-circuit",
+    "slug": "ooty-wayanad-hill-circuit",
+    "title": "Ooty, Coonoor & Wayanad Nilgiri Circuit",
+    "destination": "Ooty / Wayanad",
+    "region": "Tamil Nadu & Kerala Borders",
+    "suggestedDuration": "3 Nights / 4 Days (Customizable)",
+    "summary": "Cross-border Nilgiri hill vacation through Bandipur wildlife corridor, Ooty gardens, Coonoor tea estates, or Wayanad mist.",
+    "highlights": [
+      "Bandipur / Mudumalai forest drive",
+      "Ooty Botanical Gardens & Doddabetta Peak",
+      "Coonoor Sim's Park & tea factory visit",
+      "Optional Wayanad extension (Edakkal Caves & Banasura Dam)"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Bengaluru to Ooty via Bandipur",
+        "details": "Early start from Bengaluru to enjoy daytime forest crossing and afternoon arrival in Ooty."
+      },
+      {
+        "day": "Day 2",
+        "title": "Ooty & Coonoor Sightseeing",
+        "details": "Doddabetta Peak, Botanical Gardens, Ooty Lake, and scenic Coonoor viewpoints."
+      },
+      {
+        "day": "Day 3",
+        "title": "Wayanad / Pykara Exploration",
+        "details": "Drive to Wayanad highlights or Pykara falls & shooting point depending on your chosen plan."
+      },
+      {
+        "day": "Day 4",
+        "title": "Return to Bengaluru",
+        "details": "Comfortable daytime return journey to Bengaluru."
+      }
+    ],
+    "vehicleOptions": [
+      "Toyota Innova Crysta",
+      "Tempo Traveller / Bus (on request)"
+    ],
+    "inclusions": [
+      "Interstate driver expertise for TN & KL ghat routes",
+      "Clean AC vehicle with carrier for multi-day luggage"
+    ],
+    "exclusions": [
+      "Interstate border permits, tolls, e-passes & parking",
+      "Hotels, meals & toy train tickets"
+    ],
+    "fareLabel": "Get a quote",
+    "image": "/media/generated/ooty-wayanad-tea.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": false,
+    "published": true,
+    "sortOrder": 6,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "kerala-coast-getaway",
+    "slug": "kerala-coast-getaway",
+    "title": "Kerala Coast & Backwaters Road Trip",
+    "destination": "Kerala Coast",
+    "region": "Kerala Coastal Circuit",
+    "suggestedDuration": "3 Nights / 4 Days or 4 Nights / 5 Days",
+    "summary": "Custom multi-day road trip from Bengaluru to Kerala's palm-lined coastline, cliffs, and serene backwaters with flexible family pacing.",
+    "highlights": [
+      "Scenic coastal cliffs & palm-lined beaches",
+      "Calm backwater boat experiences",
+      "Famous Kerala coastal temples & cultural stops",
+      "Comfortable long-distance Innova Crysta travel"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Bengaluru to Kerala",
+        "details": "Overnight or early-morning departure from Bengaluru toward your chosen Kerala coastal hub."
+      },
+      {
+        "day": "Day 2",
+        "title": "Coastal Cliffs & Beach Sunset",
+        "details": "Relaxed coastal sightseeing, seaside cafes, and golden-hour ocean views."
+      },
+      {
+        "day": "Day 3",
+        "title": "Backwaters & Local Heritage",
+        "details": "Explore nearby backwaters, temples, and local markets at your own pace."
+      },
+      {
+        "day": "Day 4",
+        "title": "Return Journey to Bengaluru",
+        "details": "Check out after breakfast for the return drive to Bengaluru."
+      }
+    ],
+    "vehicleOptions": [
+      "Toyota Innova Crysta",
+      "Tempo Traveller (on request)"
+    ],
+    "inclusions": [
+      "Dedicated vehicle for your entire Kerala circuit",
+      "Driver experienced on interstate Kerala highways"
+    ],
+    "exclusions": [
+      "Kerala state permit, tolls, parking & driver allowance",
+      "Resorts, houseboat bookings & meals"
+    ],
+    "fareLabel": "Get a quote",
+    "image": "/media/photos/kerala-coast-cliff-view.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "cover",
+    "source": "real",
+    "featured": true,
+    "published": true,
+    "sortOrder": 7,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "tirupati-pilgrimage-darshan",
+    "slug": "tirupati-pilgrimage-darshan",
+    "title": "Tirupati Balaji & Padmavathi Temple Pilgrimage",
+    "destination": "Tirupati – Tirumala",
+    "region": "Andhra Pradesh Pilgrimage",
+    "suggestedDuration": "1 Night / 2 Days or Express Round Trip",
+    "summary": "Punctual, peaceful pilgrimage transfers from Bengaluru to Tirupati & Tiruchanoor with experienced drivers familiar with darshan schedules.",
+    "highlights": [
+      "Sri Venkateswara Temple, Tirumala (as per your darshan slot)",
+      "Padmavathi Ammavari Temple, Tiruchanoor",
+      "Sri Kalahasti or Kanipakam optional extension",
+      "Senior-citizen friendly pacing & rest stops"
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Bengaluru to Tirupati",
+        "details": "Timely pickup from your home in Bengaluru/Dasanapura, smooth drive via Kolar–Mulbagal–Chittoor highway, Tiruchanoor & local temple visits."
+      },
+      {
+        "day": "Day 2",
+        "title": "Tirumala Darshan & Return",
+        "details": "Scheduled Tirumala visit (or local ghat transfer guidance) followed by a comfortable drive back to Bengaluru."
+      }
+    ],
+    "vehicleOptions": [
+      "Toyota Innova Crysta",
+      "Tempo Traveller / Bus for family groups"
+    ],
+    "inclusions": [
+      "Punctual doorstep pickup across Bengaluru",
+      "Clean vehicle suited for elderly & family pilgrims"
+    ],
+    "exclusions": [
+      "AP state border permit, tolls, Tirumala ghat entry & parking",
+      "Darshan tickets & accommodation"
+    ],
+    "fareLabel": "Get a quote",
+    "image": "/media/generated/tirupati-temple-hills.webp",
+    "focalPoint": "50% 45%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": false,
+    "published": true,
+    "sortOrder": 8,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  }
+]

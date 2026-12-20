@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public pages and enquiry submissions go exclusively through Next.js
+    // server-side Firebase Admin SDK (ISR reads + validated Server/API writes).
+    // Direct client-side Firestore reads and writes are denied for all collections.
+    //
+    // Replace the email list below if you ever grant direct Firebase console/SDK rules.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          // Add your admin email(s) here if needed
+        ];
+    }
+
+    match /settings/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /vehicles/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /tours/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /services/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /enquiries/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /customers/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /drivers/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /testimonials/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /gallery/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

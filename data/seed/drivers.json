@@ -1,0 +1,12 @@
+[
+  {
+    "id": "driver-kiran",
+    "name": "Kiran (Lead Coordinator & Driver)",
+    "phone": "7090992311",
+    "vehicleSpecialty": "Toyota Innova Crysta & Tour Routes",
+    "active": true,
+    "notes": "Owner / primary contact for custom itineraries and confirmations.",
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  }
+]

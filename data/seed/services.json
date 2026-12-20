@@ -1,0 +1,163 @@
+[
+  {
+    "id": "bengaluru-local-outstation-taxi",
+    "slug": "bengaluru-local-and-outstation-taxi",
+    "title": "Bengaluru Local & Outstation Taxi",
+    "shortDescription": "Point-to-point city rides, full-day Bengaluru packages, and multi-day outstation trips across Karnataka and neighboring states.",
+    "description": "Whether you need a reliable cab from Dasanapura, Nelamangala, Tumkur Road, or anywhere in Bengaluru for local errands or an outstation family journey, we provide clean vehicles with courteous, route-knowledgeable drivers.",
+    "icon": "Car",
+    "idealVehicles": ["Toyota Innova Crysta", "Sedan / MUV (on request)"],
+    "highlights": [
+      "Doorstep pickup across Bengaluru North, Dasanapura & city limits",
+      "Transparent fare quote shared upfront before travel",
+      "One-way drops and round-trip highway packages"
+    ],
+    "image": "/media/photos/innova-crysta-twin.webp",
+    "focalPoint": "50% 58%",
+    "imageFit": "cover",
+    "source": "real",
+    "featured": true,
+    "published": true,
+    "sortOrder": 1,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "customized-tour-packages",
+    "slug": "customized-tour-packages",
+    "title": "Customized South India Tour Packages",
+    "shortDescription": "Tailored multi-day itineraries for Coorg, Mysuru, Chikmagalur, Belur-Halebidu, Hampi, Ooty, Kerala coast, and Tirupati.",
+    "description": "Share your dates, passenger count, and preferred places—Kiran helps plan practical routes, sightseeing order, and comfortable rest stops so your family enjoys a stress-free road trip.",
+    "icon": "Compass",
+    "idealVehicles": ["Toyota Innova Crysta", "Tempo Traveller / Bus"],
+    "highlights": [
+      "Custom itinerary assistance directly with Kiran",
+      "Flexible stopovers at temples, coffee estates & viewpoints",
+      "Clean cabins with luggage carrier support"
+    ],
+    "image": "/media/generated/karnataka-landscape-banner.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": true,
+    "published": true,
+    "sortOrder": 2,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "airport-railway-transfers",
+    "slug": "airport-and-railway-transfers",
+    "title": "Airport & Railway Station Transfers",
+    "shortDescription": "Punctual 24/7 pickups and drops for Kempegowda International Airport (BLR), KSR Bengaluru, and Yeshwantpur Railway Station.",
+    "description": "Count on timely pickups from Huskur, Dasanapura, Nelamangala, Peenya, Yeshwantpur, and across Bengaluru for early-morning flights or late-night train arrivals, with generous luggage room.",
+    "icon": "Plane",
+    "idealVehicles": ["Toyota Innova Crysta", "Sedan (on request)"],
+    "highlights": [
+      "On-time arrival tracking with driver contact shared in advance",
+      "Spacious boot & roof carrier for family international luggage",
+      "Quick access via Tumkur Road & Outer Ring Road"
+    ],
+    "image": "/media/generated/airport-twilight-road.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": true,
+    "published": true,
+    "sortOrder": 3,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "temple-pilgrimage-tours",
+    "slug": "temple-and-pilgrimage-tours",
+    "title": "Temple & Pilgrimage Tours",
+    "shortDescription": "Devotional circuits to Tirupati, Dharmasthala, Kukke Subramanya, Belur-Halebidu, Sringeri, Horanadu, and Mantralayam.",
+    "description": "Travel respectfully and comfortably with senior citizens and extended family. Our drivers understand early-morning darshan timings, temple parking zones, and calm ghat driving.",
+    "icon": "Sparkles",
+    "idealVehicles": ["Toyota Innova Crysta", "Group Bus / Tempo Traveller"],
+    "highlights": [
+      "Senior-citizen friendly pacing and clean interiors",
+      "Drivers well-versed in temple routes & darshan schedules",
+      "Group & multi-family tour options available"
+    ],
+    "image": "/media/photos/karnataka-temple-darshan.webp",
+    "focalPoint": "50% 35%",
+    "imageFit": "contain",
+    "source": "real",
+    "featured": true,
+    "published": true,
+    "sortOrder": 4,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "family-group-travel",
+    "slug": "family-and-group-travel",
+    "title": "Family & Group Travel (Tempo Traveller / Bus)",
+    "shortDescription": "Keep the whole family together in clean group coaches and multi-vehicle convoys for reunions, outings, and yatras.",
+    "description": "From Belur heritage group trips to multi-day South India tours, travel together without splitting across unfamiliar cabs. Contact us to check available group vehicle options for your dates.",
+    "icon": "Users",
+    "idealVehicles": ["Multiple Innova Crystas", "Tempo Traveller / Bus"],
+    "highlights": [
+      "Clean, comfortable interiors appreciated by family travelers",
+      "Safe, careful driving across highways and ghat roads",
+      "Coordinated multi-pickup options around Bengaluru"
+    ],
+    "image": "/media/photos/belur-hoysala-group-trip.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "contain",
+    "source": "real",
+    "featured": true,
+    "published": true,
+    "sortOrder": 5,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "corporate-college-trips",
+    "slug": "corporate-and-college-trips",
+    "title": "Corporate Outings & College Excursions",
+    "shortDescription": "Reliable group transport for Bengaluru office team retreats, Peenya/Nelamangala industrial visits, and college study tours.",
+    "description": "Organize punctual single-day or multi-day transport for corporate teams, factory visits near Dasanapura and Nelamangala, and college excursions with clear single-point coordination.",
+    "icon": "Briefcase",
+    "idealVehicles": ["Toyota Innova Crysta", "Tempo Traveller / Bus"],
+    "highlights": [
+      "Ideal for Tumkur Road, Peenya & Nelamangala corridor teams",
+      "Single-point owner coordination & advance driver details",
+      "Flexible multi-stop schedules"
+    ],
+    "image": "/media/generated/highway-roadtrip-banner.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": false,
+    "published": true,
+    "sortOrder": 6,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "wedding-event-transport",
+    "slug": "wedding-and-event-transport",
+    "title": "Wedding & Family Event Transport",
+    "shortDescription": "Guest airport pickups, choultry shuttles, and bridal-family Innova Crysta cars for weddings and engagements in Bengaluru.",
+    "description": "Ensure out-of-town wedding guests arrive smoothly at venues across Bengaluru North, Dasanapura, and city convention halls with dedicated vehicles and courteous drivers.",
+    "icon": "HeartHandshake",
+    "idealVehicles": ["Toyota Innova Crysta", "Group Bus / Tempo Traveller"],
+    "highlights": [
+      "Guest shuttle scheduling from airport & railway stations",
+      "Clean, presentable vehicles for family ceremonies",
+      "Dedicated driver allocation throughout your event dates"
+    ],
+    "image": "/media/generated/wedding-floral-arch.webp",
+    "focalPoint": "50% 50%",
+    "imageFit": "cover",
+    "source": "generated",
+    "featured": false,
+    "published": true,
+    "sortOrder": 7,
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  }
+]
